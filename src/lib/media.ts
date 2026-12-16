@@ -53,3 +53,10 @@ export const useReducedMotion = () =>
     listeners.add(l)
     return () => listeners.delete(l)
   }, prefersReduced)
+
+/** Room, pointer and consent for the full effects: pinned scenes, WebGL, 3D tilt. */
+export function useRich(): boolean {
+  const roomy = useMedia(`${FINE_POINTER} and (min-width: 1024px) and (min-height: 600px)`)
+  const reduced = useReducedMotion()
+  return roomy && !reduced
+}

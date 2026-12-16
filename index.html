@@ -9,6 +9,12 @@
       name="description"
       content="Portfolio of Syeda Shariya, a BCA student at CHRIST (Deemed to be University), Bengaluru, working across software development, AI and machine learning. Head of Product at Planigo."
     />
+    <style>
+      html { background: #07080f; }
+      html[data-theme='light'] { background: #eef2ff; }
+      .boot { position: fixed; inset: 0; display: grid; place-items: center; }
+      [data-motion='reduced'] .boot { display: none; }
+    </style>
     <meta name="author" content="Syeda Shariya" />
     <meta name="theme-color" content="#07080F" />
     <meta property="og:type" content="website" />
@@ -17,6 +23,9 @@
       property="og:description"
       content="Software development, AI and machine learning, UI/UX. Scroll to power up the grid."
     />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Syeda Shariya, AI &amp; ML Developer and Full-Stack Builder" />
     <meta name="twitter:card" content="summary_large_image" />
     <script>
       {
@@ -34,9 +43,26 @@
           saved('motion') || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full')
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Syeda Shariya",
+        "jobTitle": "Head of Product",
+        "worksFor": { "@type": "Organization", "name": "Planigo" },
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "CHRIST (Deemed to be University)" },
+        "sameAs": ["https://www.linkedin.com/in/shariya-syeda/", "https://github.com/shariya-ai"]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- First paint, before any JavaScript arrives. React replaces it with the live loader. -->
+    <div id="root"><div class="boot" aria-hidden="true">
+        <svg width="256" height="112" fill="none">
+          <rect x="1" y="1" width="238" height="110" rx="31" stroke="#8d97c8" stroke-width="2" stroke-opacity=".5" />
+          <rect x="246" y="36" width="10" height="40" rx="5" fill="#8d97c8" fill-opacity=".5" />
+        </svg>
+      </div></div>
     <noscript>
       <h1>Syeda Shariya</h1>
       <p>This site needs JavaScript. You can reach me at shariya1103@gmail.com.</p>

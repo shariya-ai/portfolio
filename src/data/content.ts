@@ -10,6 +10,17 @@ export const profile = {
   github: 'https://github.com/shariya-ai',
 } as const
 
+/** Files to swap in. Put images in `public/` and write their path here, e.g. '/photo.jpg'. */
+export const media: {
+  resume: string
+  photo: string | null
+  eventPhotos: { src: string; alt: string }[]
+} = {
+  resume: '/Syeda-Shariya-Resume.pdf',
+  photo: null,
+  eventPhotos: [],
+}
+
 export const skillGroups = [
   { name: 'Languages & Web', items: ['Python', 'SQL', 'HTML', 'CSS', 'Web Design', 'Full Stack'] },
   { name: 'AI & Data', items: ['AI', 'Machine Learning', 'NLP', 'Prompt Engineering', 'Data Analysis', 'MS Excel'] },
@@ -20,6 +31,9 @@ export const skillGroups = [
     items: ['Leadership', 'Public Speaking', 'Communication', 'Teamwork', 'Creativity', 'Time Management'],
   },
 ] as const
+
+/** Named tools from the skills and projects lists, for the marquee. */
+export const tools = ['Python', 'SQL', 'Figma', 'React.js', 'OpenCV', 'HTML', 'CSS', 'MS Excel'] as const
 
 export const spokenLanguages = [
   { name: 'English', level: 'C1' },
@@ -34,6 +48,8 @@ export const projects = [
     name: 'Smart Energy Monitoring System',
     date: 'Jan – Mar 2026',
     description: 'Monitors and optimises energy use with real-time data.',
+    problem: 'Energy use needs to be monitored and optimised.',
+    approach: 'A full-stack IoT system that works from real-time data, with computer vision built on Python and OpenCV.',
     tech: ['IoT', 'Full stack', 'Computer vision', 'Python', 'OpenCV', 'React.js'],
   },
   {
@@ -42,6 +58,8 @@ export const projects = [
     date: 'Feb 2026',
     description:
       '48-hour hackathon platform for sharing academic resources, with a real-time database and cloud deployment.',
+    problem: 'Students need a place to share academic resources.',
+    approach: 'A sharing platform built in a 48-hour hackathon on a real-time database, then deployed to the cloud.',
     tech: ['Real-time database', 'Cloud deployment'],
   },
   {
@@ -49,6 +67,8 @@ export const projects = [
     name: 'Pawsitive Life',
     date: 'Mar 2025',
     description: 'Full-stack platform bringing pet-care responsibilities into one place.',
+    problem: 'Pet care involves many separate responsibilities.',
+    approach: 'One full-stack platform that holds all of them.',
     tech: ['Full stack'],
   },
 ] as const

@@ -1,7 +1,6 @@
-import { animate, svg } from 'animejs'
 import gsap from 'gsap'
 import { useEffect, useRef } from 'react'
-import { buildTrace, lengthAtY, pointAtLength, toSvgPath, type Trace } from '../../lib/currentPath'
+import { buildTrace, lengthAtY, pointAtLength, toLegs, toSvgPath, type Leg, type Trace } from '../../lib/currentPath'
 import { useReducedMotion } from '../../lib/media'
 import { damp } from '../../lib/scroll'
 import { sound } from '../../lib/sound'
@@ -10,7 +9,7 @@ import { sound } from '../../lib/sound'
  * The current. A trace runs from node to node down the page; scrolling drives it
  * forward, and each section switches on when the current reaches its node.
  */
-export function CurrentLine() {
+export function CurrentLine({ live }: { live: boolean }) {
   const svgRef = useRef<SVGSVGElement>(null)
   const headRef = useRef<SVGGElement>(null)
   const reduced = useReducedMotion()
@@ -19,11 +18,13 @@ export function CurrentLine() {
     const el = svgRef.current!
     const head = headRef.current!
     const main = el.parentElement!
-    const paths = el.querySelectorAll('path')
+    const wire = el.querySelector('path')!
+    const strokes = [...el.querySelectorAll('[data-live]')]
     const sections = [...main.querySelectorAll<HTMLElement>('[data-section]')]
 
     let trace: Trace = buildTrace([], 0)
     let stopLengths: number[] = []
+    let legs: { leg: Leg; lines: SVGLineElement[]; filled: number }[] = []
     let drawn = 0
     let rendered = -1
 
@@ -39,18 +40,22 @@ export function CurrentLine() {
       })
       trace = buildTrace(stops, stops[stops.length - 1].y)
       stopLengths = stops.map((s) => lengthAtY(trace, s.y))
-      const d = toSvgPath(trace)
-      paths.forEach((p) => p.setAttribute('d', d))
+      wire.setAttribute('d', toSvgPath(trace))
+      strokes.forEach((group) => group.replaceChildren())
+      legs = toLegs(trace).map((leg) => ({
+        leg,
+        filled: 0,
+        lines: strokes.map((group) => {
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line')
+          line.setAttribute('x1', String(leg.from.x))
+          line.setAttribute('y1', String(leg.from.y))
+          line.style.display = 'none'
+          return group.appendChild(line)
+        }),
+      }))
       rendered = -1
     }
     measure()
-
-    const draw = animate(svg.createDrawable(el.querySelectorAll<SVGPathElement>('[data-live]')), {
-      draw: ['0 0', '0 1'],
-      duration: 1000,
-      ease: 'linear',
-      autoplay: false,
-    })
 
     const power = (section: HTMLElement) => {
       if (section.dataset.powered !== undefined) return
@@ -59,7 +64,7 @@ export function CurrentLine() {
     }
 
     const tick = () => {
-      if (!trace.total) return
+      if (!trace.total || !live) return
       const max = document.documentElement.scrollHeight - innerHeight
       const progress = max > 0 ? scrollY / max : 1
       // The head leads the reader and reaches the very bottom as the page ends.
@@ -69,7 +74,17 @@ export function CurrentLine() {
       if (drawn === rendered) return
       rendered = drawn
 
-      draw.seek((drawn / trace.total) * 1000)
+      for (const item of legs) {
+        const filled = Math.min(1, Math.max(0, (drawn - item.leg.start) / item.leg.length))
+        if (filled === item.filled) continue
+        item.filled = filled
+        const { from, to } = item.leg
+        for (const line of item.lines) {
+          line.style.display = filled ? '' : 'none'
+          line.setAttribute('x2', String(from.x + (to.x - from.x) * filled))
+          line.setAttribute('y2', String(from.y + (to.y - from.y) * filled))
+        }
+      }
       const p = pointAtLength(trace, drawn)
       head.setAttribute('transform', `translate(${p.x} ${p.y})`)
       stopLengths.forEach((l, i) => drawn >= l - 2 && power(sections[i]))
@@ -81,10 +96,9 @@ export function CurrentLine() {
     return () => {
       observer.disconnect()
       gsap.ticker.remove(tick)
-      draw.revert()
       sections.forEach((s) => delete s.dataset.powered)
     }
-  }, [reduced])
+  }, [reduced, live])
 
   return (
     <svg ref={svgRef} aria-hidden className="pointer-events-none absolute inset-0 -z-1 size-full" fill="none">
@@ -101,8 +115,8 @@ export function CurrentLine() {
         </radialGradient>
       </defs>
       <path stroke="var(--wire)" strokeWidth="2" strokeLinejoin="round" />
-      <path data-live stroke="url(#current)" strokeWidth="9" strokeLinejoin="round" opacity="0.16" />
-      <path data-live stroke="url(#current)" strokeWidth="2.5" strokeLinejoin="round" />
+      <g data-live stroke="url(#current)" strokeWidth="9" opacity="0.16" />
+      <g data-live stroke="url(#current)" strokeWidth="2.5" strokeLinecap="round" />
       <g ref={headRef}>
         <circle r="34" fill="url(#head-glow)" />
         <circle r="4.5" fill="var(--text)" />

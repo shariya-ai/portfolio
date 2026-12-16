@@ -1,10 +1,11 @@
+import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { useEffect } from 'react'
 import { useReducedMotion } from './media'
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 let lenis: Lenis | null = null
 
@@ -28,6 +29,26 @@ export function useSmoothScroll() {
       lenis = null
     }
   }, [reduced])
+}
+
+/** Scroll scenes measure the page once; remeasure whenever its height really changes. */
+export function useLayoutRefresh() {
+  useEffect(() => {
+    const main = document.querySelector('main')!
+    let height = main.offsetHeight
+    let timer = 0
+    const observer = new ResizeObserver(() => {
+      if (main.offsetHeight === height) return
+      height = main.offsetHeight
+      clearTimeout(timer)
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 150)
+    })
+    observer.observe(main)
+    return () => {
+      clearTimeout(timer)
+      observer.disconnect()
+    }
+  }, [])
 }
 
 export const lockScroll = () => lenis?.stop()

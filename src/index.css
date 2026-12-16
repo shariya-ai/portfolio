@@ -15,6 +15,7 @@
   --violet: #8b5cf6;
   --violet-text: #b79bff;
   --lime: #c6ff4a;
+  --danger: #ff8f9c;
   --on-accent: #07080f;
   --panel: rgb(160 178 255 / 0.07);
   --panel-solid: #10121f;
@@ -39,6 +40,7 @@
   --violet: #6d3fe0;
   --violet-text: #5f32cf;
   --lime: #476b00;
+  --danger: #b3172f;
   --on-accent: #ffffff;
   --panel: rgb(255 255 255 / 0.6);
   --panel-solid: #ffffff;
@@ -61,6 +63,7 @@
   --color-violet: var(--violet);
   --color-violet-text: var(--violet-text);
   --color-lime: var(--lime);
+  --color-danger: var(--danger);
   --color-on-accent: var(--on-accent);
   --color-edge: var(--edge);
   --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
@@ -187,11 +190,11 @@ section:focus-within > .section-body {
     opacity 0.6s,
     transform 0.9s var(--ease-surge);
 }
-[data-powered] > .node {
+[data-powered] .node {
   border-color: var(--cyan);
   background: var(--cyan);
 }
-[data-powered] > .node::after {
+[data-powered] .node::after {
   opacity: 0.38;
   transform: none;
 }
@@ -275,4 +278,441 @@ dialog::backdrop {
 }
 .palette::backdrop {
   background: rgb(4 5 12 / 0.55);
+}
+
+/* ---------- 3D tilt and holographic glare ---------- */
+.tilt {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.35s var(--ease-surge);
+}
+.holo {
+  position: absolute;
+  inset: 0;
+  border-radius: 2rem;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: color-dodge;
+  background:
+    radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.55), transparent 42%),
+    repeating-linear-gradient(
+      115deg,
+      rgb(61 245 255 / 0.35) 0 6%,
+      rgb(139 92 246 / 0.35) 12%,
+      rgb(198 255 74 / 0.3) 18%,
+      rgb(61 245 255 / 0.35) 24%
+    );
+  background-size:
+    100% 100%,
+    260% 260%;
+  background-position:
+    0 0,
+    var(--gx, 50%) var(--gy, 50%);
+  transition: opacity 0.4s;
+}
+.group\/tilt:hover .holo {
+  opacity: 0.75;
+}
+.portrait {
+  background:
+    radial-gradient(circle at 30% 20%, color-mix(in oklab, var(--cyan) 45%, transparent), transparent 55%),
+    radial-gradient(circle at 80% 85%, color-mix(in oklab, var(--violet) 60%, transparent), transparent 60%),
+    var(--panel-solid);
+}
+
+/* ---------- CSS energy core (touch, reduced motion) ---------- */
+.css-core {
+  position: absolute;
+  top: 6%;
+  right: -22%;
+  width: min(78vw, 30rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0.75;
+  background:
+    radial-gradient(circle at 34% 26%, rgb(255 255 255 / 0.35), transparent 14%),
+    radial-gradient(circle, color-mix(in oklab, var(--cyan) 75%, transparent) 0 4%, transparent 42%);
+  box-shadow:
+    inset 0 0 60px color-mix(in oklab, var(--violet) 65%, transparent),
+    inset 0 0 8px var(--cyan),
+    0 0 90px -20px var(--violet);
+}
+.css-core i {
+  position: absolute;
+  inset: 9%;
+  border-radius: 46% 54% 60% 40%;
+  border: 1.5px solid color-mix(in oklab, var(--cyan) 60%, transparent);
+  animation: orbit 14s linear infinite;
+}
+.css-core i:nth-child(2) {
+  inset: 18%;
+  border-color: color-mix(in oklab, var(--violet) 80%, transparent);
+  animation-duration: 10s;
+  animation-direction: reverse;
+}
+.css-core i:nth-child(3) {
+  inset: 28%;
+  border-color: color-mix(in oklab, var(--lime) 60%, transparent);
+  animation-duration: 7s;
+}
+@media (min-width: 1024px) {
+  .css-core {
+    top: 18%;
+    right: 5%;
+  }
+}
+@keyframes orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* ---------- Skills ---------- */
+.bento {
+  position: relative;
+  isolation: isolate;
+  background: var(--panel);
+}
+/* Spotlight: a bright rim and a soft fill, both centred on the pointer. */
+.bento::before,
+.bento::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.bento::before {
+  padding: 1.5px;
+  background: radial-gradient(320px circle at var(--mx, -400px) var(--my, -400px), var(--cyan), var(--edge) 70%);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+.bento::after {
+  z-index: -1;
+  background: radial-gradient(
+    420px circle at var(--mx, -500px) var(--my, -500px),
+    color-mix(in oklab, var(--violet) 28%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.bento-grid:hover .bento::after {
+  opacity: 1;
+}
+.bento .clay {
+  transition: transform 0.35s var(--ease-surge);
+}
+.bento .clay:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+.marquee {
+  overflow: hidden;
+  padding-block: 0.5rem;
+  mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+[data-motion='reduced'] {
+  .marquee-track {
+    width: auto;
+    animation: none;
+  }
+  .marquee-track > ul {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    row-gap: 1rem;
+  }
+  .marquee-track > [aria-hidden] {
+    display: none;
+  }
+}
+
+/* ---------- Project cards ---------- */
+.flip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.5, 0, 0.1, 1);
+}
+.flip.is-flipped {
+  transform: rotateY(180deg);
+}
+.face {
+  --accent: var(--cyan);
+  grid-area: 1 / 1;
+  min-height: min(40rem, calc(100svh - 8.5rem));
+  padding: clamp(1.5rem, 3vw, 3rem);
+  border-radius: 2.5rem;
+  backface-visibility: hidden;
+  background:
+    radial-gradient(90% 120% at 100% 0, color-mix(in oklab, var(--accent) 16%, transparent), transparent 60%), var(--panel-solid);
+  border: 1px solid var(--edge);
+  box-shadow:
+    inset 0 1px 0 var(--edge-bright),
+    var(--shadow);
+}
+.face-back {
+  transform: rotateY(180deg);
+}
+.project-campus-resources {
+  --accent: var(--violet);
+}
+.project-pawsitive-life {
+  --accent: var(--lime);
+}
+.room {
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  transition:
+    background-color 0.3s,
+    transform 0.3s var(--ease-surge);
+}
+.room:active {
+  transform: scale(0.95);
+}
+.room[aria-pressed='true'] {
+  background: color-mix(in oklab, var(--cyan) 16%, transparent);
+  border-color: var(--cyan);
+}
+.bulb {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--muted);
+}
+[aria-pressed='true'] > .bulb {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  box-shadow: 0 0 18px 4px color-mix(in oklab, var(--cyan) 60%, transparent);
+}
+.hub {
+  background: radial-gradient(circle, color-mix(in oklab, var(--violet) 34%, transparent), transparent 72%);
+  border: 1.5px solid var(--violet);
+}
+.clay-panel {
+  background: var(--clay);
+  box-shadow:
+    inset 3px 4px 8px var(--clay-hi),
+    inset -5px -8px 14px var(--clay-lo),
+    0 16px 30px -18px var(--clay-lo);
+}
+.clay-well {
+  background: var(--clay);
+  box-shadow:
+    inset 4px 5px 10px var(--clay-lo),
+    inset -2px -3px 6px var(--clay-hi);
+}
+
+/* ---------- Experience timeline ---------- */
+/* Fades out at the gutter, so the timeline reads as a branch off the main current. */
+.timeline-window {
+  --gutter: calc(max(0px, 50vw - 40rem) + 3rem);
+  mask: linear-gradient(90deg, transparent var(--gutter), #000 calc(var(--gutter) + 4rem));
+}
+.stop {
+  position: absolute;
+  inset-block: 0;
+  width: 34rem;
+}
+.stop-date {
+  position: absolute;
+  bottom: calc(50% + 4.5rem);
+  white-space: nowrap;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: color-mix(in oklab, var(--violet) 55%, var(--bg));
+}
+.stop-node {
+  position: absolute;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin: -13px;
+  border-radius: 50%;
+  border: 3px solid var(--wire);
+  background: var(--bg);
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.5s;
+}
+.stop-card {
+  position: absolute;
+  top: calc(50% + 3rem);
+  opacity: 0.3;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s,
+    transform 0.8s var(--ease-surge);
+}
+.stop[data-lit] .stop-node {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  box-shadow: 0 0 50px 12px color-mix(in oklab, var(--cyan) 45%, transparent);
+}
+.stop[data-lit] .stop-card {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Paper certificates ---------- */
+.paper {
+  color: #241c3d;
+  background-color: #f6f1e4;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .05' numOctaves='5' seed='4'/%3E%3CfeDiffuseLighting lighting-color='%23f8f3e7' surfaceScale='1.3'%3E%3CfeDistantLight azimuth='50' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E");
+  box-shadow:
+    inset 0 0 0 10px #f6f1e4,
+    inset 0 0 0 11.5px rgb(91 63 196 / 0.4),
+    0 18px 36px -20px rgb(0 0 0 / 0.65);
+}
+
+/* ---------- Dome ---------- */
+.dome {
+  position: relative;
+  height: min(72svh, 42rem);
+  overflow: hidden;
+  perspective: 700px;
+  touch-action: pan-y;
+  user-select: none;
+  mask: radial-gradient(ellipse 72% 78% at center, #000 45%, transparent 100%);
+}
+.dome-sphere {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+  transform: translateZ(700px);
+}
+.dome-tile {
+  position: absolute;
+  width: 280px;
+  height: 196px;
+  overflow: hidden;
+  border-radius: 1.6rem;
+  border: 1px solid var(--edge);
+  background: var(--panel-solid);
+  backface-visibility: hidden;
+}
+.dome-text {
+  --tone: var(--cyan);
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.4rem;
+  background: linear-gradient(150deg, color-mix(in oklab, var(--tone) 32%, transparent), transparent 65%);
+}
+.dome-text > :first-child {
+  color: var(--tone);
+}
+.tone-1 {
+  --tone: var(--violet-text);
+}
+.tone-2 {
+  --tone: var(--lime);
+}
+
+/* ---------- Badminton ---------- */
+.court {
+  background: linear-gradient(to top, color-mix(in oklab, var(--lime) 16%, transparent), transparent 55%), var(--panel);
+  border: 1px solid var(--edge);
+}
+.court-net {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  height: 34%;
+  margin-left: -2px;
+  border-radius: 4px 4px 0 0;
+  background: var(--edge);
+}
+
+/* ---------- Plug in ---------- */
+.surge {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  background: radial-gradient(circle, transparent 30%, var(--cyan) 48%, var(--lime) 56%, transparent 70%);
+  animation: surge 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+@keyframes surge {
+  from {
+    transform: scale(0.1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+:root[data-grid='live'] {
+  --grid-line: color-mix(in oklab, var(--cyan) 22%, transparent);
+}
+.field {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: 1.1rem;
+  border: 1px solid color-mix(in oklab, var(--muted) 70%, transparent);
+  background: var(--panel-solid);
+  transition: border-color 0.2s;
+}
+.field:hover {
+  border-color: var(--cyan);
+}
+.field[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.socket {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  width: 112px;
+  height: 128px;
+  margin-top: -64px;
+  padding-left: 12px;
+  border-radius: 2rem;
+  background: var(--clay);
+  box-shadow:
+    inset 3px 4px 8px var(--clay-hi),
+    inset -5px -8px 14px var(--clay-lo),
+    0 16px 30px -18px var(--clay-lo);
+  transition: box-shadow 0.5s;
+}
+.socket i {
+  width: 34px;
+  height: 10px;
+  border-radius: 4px;
+  background: #07080f;
+}
+.socket.is-live {
+  box-shadow:
+    inset 0 0 24px var(--cyan),
+    0 0 80px -6px var(--cyan);
+}
+
+/* Scenes that move on scroll get their own layers, so moving them never repaints. */
+[data-motion='full'] :is([data-room], [data-float], [data-slot] > div, [data-track], [data-drift], .dome-sphere) {
+  will-change: transform;
 }

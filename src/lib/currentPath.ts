@@ -45,6 +45,32 @@ export function buildTrace(stops: Stop[], endY: number): Trace {
   return { points, lengths, total: lengths[lengths.length - 1] ?? 0 }
 }
 
+export interface Leg {
+  from: Point
+  to: Point
+  start: number
+  length: number
+}
+
+/**
+ * The trace as short straight legs. Browsers repaint a shape's whole bounding box when
+ * it changes, so one page-long path would repaint the page on every scroll step.
+ */
+export function toLegs(trace: Trace, maxLength = 240): Leg[] {
+  const legs: Leg[] = []
+  for (let i = 1; i < trace.points.length; i++) {
+    const start = trace.lengths[i - 1]
+    const span = trace.lengths[i] - start
+    const pieces = Math.ceil(span / maxLength)
+    for (let k = 0; k < pieces; k++) {
+      const a = start + (span * k) / pieces
+      const b = start + (span * (k + 1)) / pieces
+      legs.push({ from: pointAtLength(trace, a), to: pointAtLength(trace, b), start: a, length: b - a })
+    }
+  }
+  return legs
+}
+
 export const toSvgPath = ({ points }: Trace) =>
   points.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('')
 

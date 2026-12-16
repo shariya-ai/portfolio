@@ -1,22 +1,29 @@
 import { MotionConfig } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import { CoreStage } from './components/core/CoreStage'
 import { CurrentLine } from './components/current/CurrentLine'
 import { EnergyField } from './components/current/EnergyField'
 import { SparkCursor } from './components/current/SparkCursor'
+import { Loader } from './components/hero/Loader'
 import { CommandPalette } from './components/nav/CommandPalette'
 import { Dock } from './components/nav/Dock'
 import { MobileMenu } from './components/nav/MobileMenu'
 import { Toaster } from './components/ui/Toaster'
-import { FINE_POINTER, useMedia, useReducedMotion } from './lib/media'
-import { goToSection, useSmoothScroll } from './lib/scroll'
+import { FINE_POINTER, prefersReduced, useMedia, useReducedMotion, useRich } from './lib/media'
+import { goToSection, useLayoutRefresh, useSmoothScroll } from './lib/scroll'
 import { Sections } from './sections/Sections'
 
 export type Overlay = 'menu' | 'palette' | null
 
 export default function App() {
   useSmoothScroll()
+  useLayoutRefresh()
   const reduced = useReducedMotion()
   const finePointer = useMedia(FINE_POINTER)
+  const rich = useRich()
+  // Direct links and reduced motion go straight to the content.
+  const [booting, setBooting] = useState(() => !location.hash && !prefersReduced())
+  const finishBoot = useCallback(() => setBooting(false), [])
   const [overlay, setOverlay] = useState<Overlay>(null)
 
   useEffect(() => {
@@ -52,9 +59,10 @@ export default function App() {
       </a>
       <div className="grid-base" aria-hidden />
       {finePointer && <EnergyField />}
-      <main className="relative">
-        <CurrentLine />
-        <Sections />
+      <CoreStage />
+      <main className="relative" inert={booting}>
+        <CurrentLine live={!booting} />
+        <Sections ready={!booting} />
       </main>
       <Dock onOpen={setOverlay} />
       <MobileMenu open={overlay === 'menu'} onClose={close} />
@@ -62,6 +70,7 @@ export default function App() {
       <Toaster />
       <div className="grain" aria-hidden />
       {finePointer && <SparkCursor />}
+      {booting && <Loader rich={rich} onDone={finishBoot} />}
     </MotionConfig>
   )
 }

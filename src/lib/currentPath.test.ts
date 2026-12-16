@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildTrace, lengthAtY, pointAtLength, toSvgPath } from './currentPath'
+import { buildTrace, lengthAtY, pointAtLength, toLegs, toSvgPath } from './currentPath'
 
 const stops = [
   { x: 20, y: 100, gapTop: 0 },
@@ -35,6 +35,16 @@ describe('current trace', () => {
     }
     expect(lengthAtY(trace, 0)).toBe(0)
     expect(lengthAtY(trace, 9999)).toBe(trace.total)
+  })
+
+  it('splits into short legs that join up and cover the whole trace', () => {
+    const trace = buildTrace(stops, 1500)
+    const legs = toLegs(trace, 100)
+    legs.forEach((leg, i) => {
+      expect(leg.length).toBeLessThanOrEqual(100.001)
+      if (i) expect(leg.start).toBeCloseTo(legs[i - 1].start + legs[i - 1].length, 5)
+    })
+    expect(legs.reduce((sum, l) => sum + l.length, 0)).toBeCloseTo(trace.total, 5)
   })
 
   it('handles an empty page', () => {
