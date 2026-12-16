@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Syeda Shariya | AI &amp; ML Developer, Full-Stack Builder</title>
+    <meta
+      name="description"
+      content="Portfolio of Syeda Shariya, a BCA student at CHRIST (Deemed to be University), Bengaluru, working across software development, AI and machine learning. Head of Product at Planigo."
+    />
+    <meta name="author" content="Syeda Shariya" />
+    <meta name="theme-color" content="#07080F" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Syeda Shariya | AI &amp; ML Developer, Full-Stack Builder" />
+    <meta
+      property="og:description"
+      content="Software development, AI and machine learning, UI/UX. Scroll to power up the grid."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      {
+        // Runs before first paint so saved theme and motion choices never flash.
+        const saved = (key) => {
+          try {
+            return localStorage.getItem(key)
+          } catch {
+            return null
+          }
+        }
+        const root = document.documentElement
+        if (saved('theme') === 'light') root.dataset.theme = 'light'
+        root.dataset.motion =
+          saved('motion') || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full')
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>Syeda Shariya</h1>
+      <p>This site needs JavaScript. You can reach me at shariya1103@gmail.com.</p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

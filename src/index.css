@@ -1,0 +1,278 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/inter';
+@import 'lenis/dist/lenis.css';
+
+@custom-variant light (&:where([data-theme=light], [data-theme=light] *));
+
+/* ---------- Tokens ---------- */
+:root {
+  color-scheme: dark;
+  --bg: #07080f;
+  --text: #eef2ff;
+  --muted: #a7aecb;
+  --cyan: #3df5ff;
+  --violet: #8b5cf6;
+  --violet-text: #b79bff;
+  --lime: #c6ff4a;
+  --on-accent: #07080f;
+  --panel: rgb(160 178 255 / 0.07);
+  --panel-solid: #10121f;
+  --edge: rgb(190 205 255 / 0.16);
+  --edge-bright: rgb(225 234 255 / 0.42);
+  --grid-line: rgb(150 170 255 / 0.055);
+  --wire: rgb(150 170 255 / 0.2);
+  --shadow: 0 24px 60px -24px rgb(0 0 0 / 0.8);
+  --clay: #1a1d30;
+  --clay-hi: rgb(255 255 255 / 0.12);
+  --clay-lo: rgb(0 0 0 / 0.5);
+  --grain: 0.05;
+}
+
+/* Same hues, darkened until they read as text and line on a pale ground. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #eef2ff;
+  --text: #0c1024;
+  --muted: #474e70;
+  --cyan: #00707d;
+  --violet: #6d3fe0;
+  --violet-text: #5f32cf;
+  --lime: #476b00;
+  --on-accent: #ffffff;
+  --panel: rgb(255 255 255 / 0.6);
+  --panel-solid: #ffffff;
+  --edge: rgb(60 72 140 / 0.2);
+  --edge-bright: rgb(255 255 255 / 0.95);
+  --grid-line: rgb(60 72 140 / 0.08);
+  --wire: rgb(60 72 140 / 0.26);
+  --shadow: 0 24px 50px -26px rgb(40 50 110 / 0.45);
+  --clay: #e2e8ff;
+  --clay-hi: rgb(255 255 255 / 0.95);
+  --clay-lo: rgb(70 84 160 / 0.28);
+  --grain: 0.035;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-cyan: var(--cyan);
+  --color-violet: var(--violet);
+  --color-violet-text: var(--violet-text);
+  --color-lime: var(--lime);
+  --color-on-accent: var(--on-accent);
+  --color-edge: var(--edge);
+  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --ease-surge: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  button {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--cyan);
+    color: var(--on-accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 4px;
+  }
+  section:focus {
+    outline: none;
+  }
+}
+
+/* ---------- Materials ---------- */
+@layer components {
+  /* Liquid glass: a bright top rim, a faint lens tint and one blur. */
+  .glass {
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.07), transparent 42%), var(--panel);
+    border: 1px solid var(--edge);
+    box-shadow:
+      inset 0 1px 0 var(--edge-bright),
+      inset 0 -14px 28px -22px var(--cyan),
+      var(--shadow);
+    backdrop-filter: blur(18px) saturate(1.5);
+  }
+  .glass-solid {
+    background: var(--panel-solid);
+    border: 1px solid var(--edge);
+    box-shadow:
+      inset 0 1px 0 var(--edge-bright),
+      var(--shadow);
+  }
+  .clay {
+    display: inline-block;
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    background: var(--clay);
+    font-weight: 500;
+    box-shadow:
+      inset 2px 3px 5px var(--clay-hi),
+      inset -3px -5px 8px var(--clay-lo),
+      0 8px 16px -10px var(--clay-lo);
+  }
+}
+
+/* ---------- Fixed layers ---------- */
+.grid-base {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Power state ---------- */
+/* Dormant sections sit dim; the current reaching their node switches them on. */
+.section-body {
+  opacity: 0.22;
+  transition: opacity 0.9s var(--ease-surge);
+}
+[data-powered] > .section-body,
+section:focus-within > .section-body {
+  opacity: 1;
+}
+.node {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+  border-radius: 50%;
+  border: 2px solid var(--wire);
+  background: var(--bg);
+  transition:
+    border-color 0.3s,
+    background-color 0.3s;
+}
+.node::after {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--cyan), transparent 68%);
+  opacity: 0;
+  transform: scale(0.3);
+  transition:
+    opacity 0.6s,
+    transform 0.9s var(--ease-surge);
+}
+[data-powered] > .node {
+  border-color: var(--cyan);
+  background: var(--cyan);
+}
+[data-powered] > .node::after {
+  opacity: 0.38;
+  transform: none;
+}
+
+/* ---------- Press ripple ---------- */
+.ripple {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  border-radius: 50%;
+  background: currentColor;
+  pointer-events: none;
+  animation: ripple 0.6s ease-out forwards;
+}
+@keyframes ripple {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0;
+    transform: scale(34);
+  }
+}
+
+/* ---------- Theme wipe ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+dialog::backdrop {
+  background: transparent;
+}
+
+[data-motion='reduced'] {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Top layer (cursor, toasts) ---------- */
+.layer-top {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  overflow: visible;
+  pointer-events: none;
+}
+.spark {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.spark i {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cyan);
+  will-change: transform;
+}
+.spark i:first-child {
+  background: var(--text);
+  box-shadow: 0 0 18px 5px var(--cyan);
+}
+.spark-on,
+.spark-on *:not(input, textarea) {
+  cursor: none !important;
+}
+.palette::backdrop {
+  background: rgb(4 5 12 / 0.55);
+}
