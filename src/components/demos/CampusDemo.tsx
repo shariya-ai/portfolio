@@ -71,7 +71,7 @@ export default function CampusDemo() {
       <div className="grid flex-1 place-items-center">
         <div ref={hub} className="hub relative grid size-44 place-items-center rounded-full text-center">
           <div>
-            <Cloud size={34} aria-hidden className="mx-auto text-violet-text" />
+            <Cloud size={34} aria-hidden className="mx-auto text-lilac" />
             <p className="mt-2 font-display text-3xl font-semibold tabular-nums">
               {shared.length}/{FILES.length}
             </p>
@@ -101,7 +101,7 @@ export default function CampusDemo() {
                 onClick={() => send(i)}
                 className="relative z-10 flex min-h-14 w-full items-center gap-3 rounded-2xl border border-edge bg-(--clay) px-4 text-left font-medium disabled:invisible"
               >
-                <Icon size={18} aria-hidden className="shrink-0 text-violet-text" />
+                <Icon size={18} aria-hidden className="shrink-0 text-lilac" />
                 {name}
               </button>
             </li>

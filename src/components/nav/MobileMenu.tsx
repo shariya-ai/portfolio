@@ -42,9 +42,9 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                     next.current = id
                     onClose()
                   }}
-                  className="flex items-center gap-5 py-2 font-display text-[clamp(1.7rem,5.6svh,2.6rem)] leading-tight font-medium tracking-tight active:text-cyan"
+                  className="flex items-center gap-5 py-2 font-display text-[clamp(1.7rem,5.6svh,2.6rem)] leading-tight active:text-rose"
                 >
-                  <Icon size={22} aria-hidden className="text-cyan" />
+                  <Icon size={22} aria-hidden className="text-rose" />
                   {label}
                 </a>
               </motion.li>

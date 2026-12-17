@@ -1,141 +1,113 @@
-import { useGSAP } from '@gsap/react'
-import gsap from 'gsap'
-import { RotateCw } from 'lucide-react'
-import { lazy, Suspense, useRef, useState, type ComponentType } from 'react'
-import { Button } from '../components/ui/Button'
+import { Code2, ExternalLink, Play, Rotate3d, X } from 'lucide-react'
+import { lazy, Suspense, useState, type ComponentType } from 'react'
+import { Button, ButtonLink } from '../components/ui/Button'
+import { Modal } from '../components/ui/Modal'
 import { projects } from '../data/content'
-import { useRich } from '../lib/media'
-import { useInView } from '../lib/useInView'
-import { gutters, Section, SectionTitle } from './Section'
+import { goToSection } from '../lib/scroll'
+import { explore } from '../world/journey'
+import { Section, Stop } from './Stop'
 
-type Project = (typeof projects)[number]
-
-const demos: Record<Project['id'], ComponentType> = {
+/** Small working demos for the projects that have one. */
+const demos: Record<string, ComponentType> = {
   'smart-energy': lazy(() => import('../components/demos/EnergyDemo')),
   'campus-resources': lazy(() => import('../components/demos/CampusDemo')),
   'pawsitive-life': lazy(() => import('../components/demos/PetDemo')),
 }
 
-/** Fetches and mounts a demo only when the visitor is about a screen away from it. */
-function LazyDemo({ id }: { id: Project['id'] }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const near = useInView(ref, '900px 0px')
-  const [mounted, setMounted] = useState(false)
-  if (near && !mounted) setMounted(true)
-  const Demo = demos[id]
+function Project({ project, index }: { project: (typeof projects)[number]; index: number }) {
+  const [playing, setPlaying] = useState(false)
+  const Demo = demos[project.id]
   return (
-    <div ref={ref} className="min-h-[26rem] min-w-0">
-      {mounted && (
-        <Suspense>
-          <Demo />
-        </Suspense>
-      )}
-    </div>
-  )
-}
-
-function ProjectCard({ project }: { project: Project }) {
-  const [flipped, setFlipped] = useState(false)
-  const card = useRef<HTMLElement>(null)
-
-  const flip = () => {
-    setFlipped(!flipped)
-    // The pressed button is now on the hidden face; follow the card round.
-    requestAnimationFrame(() =>
-      card.current?.querySelector<HTMLElement>(`[data-face="${flipped ? 'front' : 'back'}"] [data-flip]`)?.focus({ preventScroll: true }),
-    )
-  }
-
-  return (
-    <article ref={card} aria-labelledby={project.id} className="w-full [perspective:2000px]">
-      <div className={`flip ${flipped ? 'is-flipped' : ''}`}>
-        <div data-face="front" inert={flipped} className={`face project-${project.id}`}>
-          <div className="grid h-full gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-14">
-            <div className="flex flex-col items-start justify-between gap-8">
-              <div>
-                <h3 id={project.id} className="text-[clamp(2rem,3.4vw,3.4rem)] font-semibold">
-                  {project.name}
-                </h3>
-                <p className="mt-4 text-muted">{project.date}</p>
-                <p className="mt-6 max-w-[44ch] text-lg">{project.description}</p>
-              </div>
-              <Button data-flip variant="glass" onClick={flip}>
-                <RotateCw size={17} aria-hidden />
-                See how it was built
-              </Button>
-            </div>
-            <LazyDemo id={project.id} />
-          </div>
-        </div>
-        <div data-face="back" inert={!flipped} className={`face face-back project-${project.id}`}>
-          <div className="flex h-full flex-col items-start justify-between gap-10">
-            <dl className="grid w-full gap-x-14 gap-y-9 lg:grid-cols-2">
-              <div>
-                <dt className="text-muted">Problem</dt>
-                <dd className="mt-3 font-display text-[clamp(1.4rem,2.2vw,2.1rem)] leading-snug font-medium">{project.problem}</dd>
-              </div>
-              <div>
-                <dt className="text-muted">Approach</dt>
-                <dd className="mt-3 font-display text-[clamp(1.4rem,2.2vw,2.1rem)] leading-snug font-medium">{project.approach}</dd>
-              </div>
-              <div className="lg:col-span-2">
-                <dt className="text-muted">Tech</dt>
-                <dd className="mt-4 flex flex-wrap gap-3">
-                  {project.tech.map((t) => (
-                    <span key={t} className="clay">
-                      {t}
-                    </span>
-                  ))}
-                </dd>
-              </div>
-            </dl>
-            <Button data-flip variant="glass" onClick={flip}>
-              <RotateCw size={17} aria-hidden />
-              Back to the demo
-            </Button>
-          </div>
-        </div>
-      </div>
-    </article>
-  )
-}
-
-/** Full-screen cards that stack: each one settles back as the next slides over it. */
-export function Projects() {
-  const ref = useRef<HTMLDivElement>(null)
-  const rich = useRich()
-
-  useGSAP(
-    () => {
-      if (!rich) return
-      const slots = gsap.utils.toArray<HTMLElement>('[data-slot]')
-      slots.slice(0, -1).forEach((slot, i) => {
-        gsap.to(slot.firstElementChild, {
-          scale: 0.9,
-          yPercent: -4,
-          opacity: 0.35,
-          ease: 'none',
-          scrollTrigger: { trigger: slots[i + 1], start: 'top bottom', end: 'top top', scrub: true },
-        })
-      })
-    },
-    { scope: ref, dependencies: [rich], revertOnUpdate: true },
-  )
-
-  return (
-    <Section id="projects" side="right" bare>
-      <div className={`${gutters} pt-32 pb-16 md:pt-40`}>
-        <SectionTitle id="projects">Projects</SectionTitle>
-      </div>
-      <div ref={ref} className={`${gutters} ${rich ? '' : 'space-y-8 pb-32'}`}>
-        {projects.map((p) => (
-          <div key={p.id} data-slot className={rich ? 'sticky top-0 flex h-svh items-center pb-20' : ''}>
-            <div className="w-full">
-              <ProjectCard project={p} />
-            </div>
-          </div>
+    <Stop id={`project-${project.id}`} card={index % 2 ? 'left' : 'right'} look="tag">
+      <h3 className="text-[clamp(1.75rem,2.6vw,2.4rem)]">{project.name}</h3>
+      <p className="mt-2 text-muted">
+        {project.part}, {project.date}
+      </p>
+      <p className="mt-4 text-lg leading-relaxed max-sm:text-base">{project.description}</p>
+      <ul aria-label="Built with" className="mt-4 flex flex-wrap gap-2">
+        {project.tech.map((t) => (
+          <li key={t} className="chip">
+            {t}
+          </li>
         ))}
+      </ul>
+      <div className="mt-6 mb-2 flex flex-wrap gap-2.5">
+        {project.live && (
+          <ButtonLink variant="primary" href={project.live}>
+            <ExternalLink size={17} aria-hidden /> Visit site
+          </ButtonLink>
+        )}
+        <ButtonLink href={project.code}>
+          <Code2 size={17} aria-hidden /> Code
+        </ButtonLink>
+        <Button variant="paper" className="needs-world" onClick={() => explore(project.id)}>
+          <Rotate3d size={17} aria-hidden /> Look around
+        </Button>
+        {Demo && (
+          <Button variant="paper" onClick={() => setPlaying(true)}>
+            <Play size={17} aria-hidden /> Try a mini demo
+          </Button>
+        )}
       </div>
+      {Demo && (
+        <Modal
+          open={playing}
+          onClose={() => setPlaying(false)}
+          label={`${project.name} demo`}
+          className="sheet"
+          motionProps={{
+            initial: { opacity: 0, y: 40, scale: 0.96 },
+            animate: { opacity: 1, y: 0, scale: 1 },
+            exit: { opacity: 0, y: 20, scale: 0.98 },
+            transition: { type: 'spring', stiffness: 260, damping: 28 },
+          }}
+        >
+          <div className="mb-5 flex items-center justify-between gap-4">
+            <h3 className="text-2xl">{project.name}</h3>
+            <button
+              type="button"
+              aria-label="Close demo"
+              onClick={() => setPlaying(false)}
+              className="grid size-11 shrink-0 place-items-center rounded-full border border-edge hover:border-rose"
+            >
+              <X size={20} aria-hidden />
+            </button>
+          </div>
+          <Suspense fallback={<div className="h-[26rem]" />}>
+            <Demo />
+          </Suspense>
+        </Modal>
+      )}
+    </Stop>
+  )
+}
+
+export function Projects() {
+  return (
+    <Section id="projects" label="Projects">
+      <Stop card="left">
+        <h2>Projects</h2>
+        <p className="mt-3 text-lg text-muted">Every project has its own place on this street. Walk on, or go straight to one.</p>
+        <ul className="mt-4 grid">
+          {projects.map((p) => (
+            <li key={p.id}>
+              <a
+                href={`#project-${p.id}`}
+                onClick={(e) => {
+                  e.preventDefault()
+                  goToSection(`project-${p.id}`)
+                }}
+                className="street-link"
+              >
+                {p.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Stop>
+      {projects.map((p, i) => (
+        <Project key={p.id} project={p} index={i} />
+      ))}
     </Section>
   )
 }

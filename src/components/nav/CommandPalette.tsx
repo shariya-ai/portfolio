@@ -1,6 +1,6 @@
-import { Copy, ExternalLink, Search, Sparkles, SunMoon, Volume2, type LucideIcon } from 'lucide-react'
+import { Copy, ExternalLink, Search, Sparkles, Store, SunMoon, Volume2, type LucideIcon } from 'lucide-react'
 import { useRef, useState } from 'react'
-import { profile } from '../../data/content'
+import { profile, projects } from '../../data/content'
 import { sections } from '../../data/sections'
 import { toggleMotion } from '../../lib/media'
 import { goToSection } from '../../lib/scroll'
@@ -21,10 +21,17 @@ const visit = (url: string) => window.open(url, '_blank', 'noopener,noreferrer')
 
 const commands: Command[] = [
   ...sections.map((s) => ({ ...s, label: `Go to ${s.label}`, run: () => goToSection(s.id) })),
+  ...projects.map((p) => ({
+    id: p.id,
+    label: p.name,
+    icon: Store,
+    keywords: `project ${p.tech.join(' ')}`,
+    run: () => goToSection(`project-${p.id}`),
+  })),
   { id: 'copy', label: 'Copy email address', icon: Copy, keywords: 'contact mail', run: () => void copyEmail() },
   { id: 'github', label: 'Open GitHub', icon: ExternalLink, keywords: 'code', run: () => visit(profile.github) },
   { id: 'linkedin', label: 'Open LinkedIn', icon: ExternalLink, keywords: 'social', run: () => visit(profile.linkedin) },
-  { id: 'theme', label: 'Switch light or dark mode', icon: SunMoon, keywords: 'theme', run: () => toggleTheme() },
+  { id: 'theme', label: 'Switch day or evening', icon: SunMoon, keywords: 'theme dark light mode', run: () => toggleTheme() },
   { id: 'motion', label: 'Turn motion on or off', icon: Sparkles, keywords: 'animation reduced', run: toggleMotion },
   { id: 'sound', label: 'Turn sound on or off', icon: Volume2, keywords: 'audio mute', run: sound.toggle },
 ]
@@ -78,7 +85,7 @@ function PaletteBody({ onPick }: { onPick: (command: Command) => void }) {
   return (
     <>
       <div className="flex items-center gap-3 border-b border-edge px-5">
-        <Search size={20} aria-hidden className="shrink-0 text-cyan" />
+        <Search size={20} aria-hidden className="shrink-0 text-rose" />
         <input
           autoFocus
           role="combobox"
@@ -113,7 +120,7 @@ function PaletteBody({ onPick }: { onPick: (command: Command) => void }) {
             aria-selected={i === index}
             onPointerMove={() => setIndex(i)}
             onClick={() => onPick(c)}
-            className={`flex min-h-12 items-center gap-3 rounded-2xl px-4 ${i === index ? 'bg-cyan text-on-accent' : ''}`}
+            className={`flex min-h-12 items-center gap-3 rounded-2xl px-4 ${i === index ? 'bg-rose text-on-accent' : ''}`}
           >
             <c.icon size={18} aria-hidden />
             {c.label}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { profile } from '../../data/content'
 import { mailtoLink, sendMessage, validate, type FieldErrors, type Message } from '../../lib/sendMessage'
+import { post } from '../../world/post'
 import { Button } from '../ui/Button'
 
 const FORM_ID = import.meta.env.VITE_FORMSPREE_ID as string | undefined
@@ -17,9 +18,6 @@ export function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle')
   const [failure, setFailure] = useState('')
 
-  useEffect(() => {
-    form.current?.querySelector('input')?.focus({ preventScroll: true })
-  }, [])
   useEffect(() => {
     if (status === 'sent') done.current?.focus()
   }, [status])
@@ -43,6 +41,7 @@ export function ContactForm() {
     setStatus('sending')
     try {
       await sendMessage(FORM_ID, { ...message, _gotcha: raw._gotcha })
+      post.sentAt = performance.now()
       setStatus('sent')
     } catch (error) {
       setFailure((error as Error).message)
@@ -52,7 +51,7 @@ export function ContactForm() {
 
   if (status === 'sent') {
     return (
-      <p ref={done} tabIndex={-1} role="status" className="font-display text-3xl font-medium outline-none">
+      <p ref={done} tabIndex={-1} role="status" className="font-display text-3xl outline-none">
         Message sent. Shariya will reply to the email you gave.
       </p>
     )
@@ -70,26 +69,26 @@ export function ContactForm() {
     )
 
   return (
-    <form ref={form} noValidate onSubmit={submit} className="grid gap-6 md:grid-cols-2">
+    <form ref={form} noValidate onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
       {fields.map((f) => (
         <div key={f.name}>
-          <label htmlFor={f.name} className="mb-2 block font-medium">
+          <label htmlFor={f.name} className="mb-1.5 block font-medium">
             {f.label}
           </label>
           <input id={f.name} name={f.name} type={f.type} autoComplete={f.autoComplete} className="field" {...errorProps(f.name)} />
           {errorText(f.name)}
         </div>
       ))}
-      <div className="md:col-span-2">
-        <label htmlFor="message" className="mb-2 block font-medium">
+      <div className="sm:col-span-2">
+        <label htmlFor="message" className="mb-1.5 block font-medium">
           Message
         </label>
-        <textarea id="message" name="message" rows={5} className="field resize-y" {...errorProps('message')} />
+        <textarea id="message" name="message" rows={3} className="field resize-y" {...errorProps('message')} />
         {errorText('message')}
       </div>
       {/* Spam trap: people never see it, bots fill it in. */}
       <input name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-      <div className="flex flex-wrap items-center gap-5 md:col-span-2">
+      <div className="flex flex-wrap items-center gap-5 sm:col-span-2">
         <Button type="submit" disabled={status === 'sending'} className="disabled:opacity-60">
           {status === 'sending' ? 'Sending' : FORM_ID ? 'Send message' : 'Open in your email app'}
         </Button>

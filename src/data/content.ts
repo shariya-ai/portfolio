@@ -32,9 +32,6 @@ export const skillGroups = [
   },
 ] as const
 
-/** Named tools from the skills and projects lists, for the marquee. */
-export const tools = ['Python', 'SQL', 'Figma', 'React.js', 'OpenCV', 'HTML', 'CSS', 'MS Excel'] as const
-
 export const spokenLanguages = [
   { name: 'English', level: 'C1' },
   { name: 'Hindi and Urdu', level: 'fluent' },
@@ -42,34 +39,101 @@ export const spokenLanguages = [
   { name: 'French and Arabic', level: 'basic' },
 ] as const
 
+/** Every project on GitHub, in the order they stand along the street. */
 export const projects = [
   {
     id: 'smart-energy',
     name: 'Smart Energy Monitoring System',
     date: 'Jan – Mar 2026',
-    description: 'Monitors and optimises energy use with real-time data.',
-    problem: 'Energy use needs to be monitored and optimised.',
-    approach: 'A full-stack IoT system that works from real-time data, with computer vision built on Python and OpenCV.',
-    tech: ['IoT', 'Full stack', 'Computer vision', 'Python', 'OpenCV', 'React.js'],
+    part: 'Contributor',
+    description: 'A full-stack IoT system that monitors and optimises energy use with real-time data and computer vision.',
+    tech: ['React.js', 'Python', 'OpenCV', 'IoT', 'Supabase'],
+    code: 'https://github.com/dakshshah05/NSD',
+    live: 'https://smart-energy-system-beta.vercel.app',
+  },
+  {
+    id: 'sevasetu',
+    name: 'SevaSetu',
+    date: 'Jun – Jul 2026',
+    part: 'Contributor',
+    description:
+      'Connects restaurants that have surplus food with nearby volunteers, coordinates community clean-up drives and helps NGOs manage resources.',
+    tech: ['React.js', 'Firebase', 'Three.js'],
+    code: 'https://github.com/dakshshah05/SevaSetu',
+    live: 'https://seva-setu-pink.vercel.app',
   },
   {
     id: 'campus-resources',
     name: 'Campus Resources',
     date: 'Feb 2026',
+    part: 'Contributor',
     description:
       '48-hour hackathon platform for sharing academic resources, with a real-time database and cloud deployment.',
-    problem: 'Students need a place to share academic resources.',
-    approach: 'A sharing platform built in a 48-hour hackathon on a real-time database, then deployed to the cloud.',
-    tech: ['Real-time database', 'Cloud deployment'],
+    tech: ['React.js', 'Supabase', 'Tailwind CSS'],
+    code: 'https://github.com/RahulModi28/AltF4Christ',
+    live: 'https://alt-f4-christ-vtxx.vercel.app',
+  },
+  {
+    id: 'budgettrail',
+    name: 'BudgetTrail',
+    date: 'Oct 2026',
+    part: 'My repository',
+    description:
+      'Finds the most rewarding route through a set of places within a fixed time budget, and compares exact algorithms with a quick greedy one.',
+    tech: ['React.js', 'Dynamic programming', 'Branch and bound', 'Chart.js'],
+    code: 'https://github.com/shariya-ai/daa',
+    live: 'https://daa-black.vercel.app',
+  },
+  {
+    id: 'cs-data-portal',
+    name: 'CS-BYC Data Portal',
+    date: 'Aug – Nov 2026',
+    part: 'Contributor',
+    description:
+      'Information system for the Department of Computer Science at CHRIST, Yeshwanthpur Campus: activities, faculty work, research and placements.',
+    tech: ['React.js', 'Firebase', 'Tailwind CSS', 'Recharts'],
+    code: 'https://github.com/iqaccsbyc/CSBYCDataPortal',
+    live: null,
+  },
+  {
+    id: 'campus-performance',
+    name: 'Campus Performance Hub',
+    date: 'Jul 2026',
+    part: 'My repository',
+    description: 'A dashboard of student marks and attendance, built to help faculty spot trends at a glance.',
+    tech: ['Python', 'Streamlit', 'pandas', 'Matplotlib'],
+    code: 'https://github.com/shariya-ai/CampusPerformance',
+    live: null,
   },
   {
     id: 'pawsitive-life',
     name: 'Pawsitive Life',
     date: 'Mar 2025',
+    part: 'My repository',
     description: 'Full-stack platform bringing pet-care responsibilities into one place.',
-    problem: 'Pet care involves many separate responsibilities.',
-    approach: 'One full-stack platform that holds all of them.',
-    tech: ['Full stack'],
+    tech: ['Full stack', 'HTML', 'CSS', 'JavaScript'],
+    code: 'https://github.com/Shariya11/Shariya',
+    live: 'https://shariya11.github.io/Shariya/',
+  },
+  {
+    id: 'cs-department-portal',
+    name: 'CS Department Portal',
+    date: 'Aug 2025',
+    part: 'Contributor',
+    description: 'A department portal with room booking, faculty schedules and a media gallery.',
+    tech: ['Python', 'Streamlit', 'SQLite'],
+    code: 'https://github.com/dakshshah05/cs_department_portal',
+    live: null,
+  },
+  {
+    id: 'portfolio',
+    name: 'This portfolio',
+    date: 'Dec 2026',
+    part: 'My repository',
+    description: 'The little world you are walking through, modelled in code and kept in a snow globe.',
+    tech: ['React.js', 'TypeScript', 'Three.js', 'GSAP'],
+    code: 'https://github.com/shariya-ai/portfolio',
+    live: null,
   },
 ] as const
 

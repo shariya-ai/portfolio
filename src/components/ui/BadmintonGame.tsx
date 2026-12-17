@@ -76,7 +76,7 @@ export function BadmintonGame() {
     <div ref={court} className="court relative h-[26rem] overflow-hidden rounded-[2rem]">
       <div aria-hidden className="court-net" />
       <div className="pointer-events-none absolute inset-x-7 top-6 flex justify-between">
-        <p className="font-display text-5xl font-semibold tabular-nums">{rally}</p>
+        <p className="font-display text-5xl tabular-nums">{rally}</p>
         <p className="text-muted">Best rally: {best}</p>
       </div>
       <button
@@ -96,12 +96,12 @@ export function BadmintonGame() {
         <svg viewBox="0 0 60 60" aria-hidden className="pointer-events-none size-full">
           <path d="M12 4 24 40h12L48 4l-9 5-9-6-9 6z" fill="var(--text)" opacity="0.9" />
           <path d="M21 9l7 31M39 9l-7 31M30 4v36M16 18h28M20 29h20" stroke="var(--bg)" strokeWidth="1.5" />
-          <path d="M22 40h16v5a8 8 0 0 1-16 0z" fill="var(--lime)" />
+          <path d="M22 40h16v5a8 8 0 0 1-16 0z" fill="var(--sage)" />
         </svg>
       </button>
       {state !== 'playing' && (
         <div className="absolute inset-0 grid place-content-center justify-items-center gap-5 px-6 text-center">
-          <p role="status" className="max-w-[30ch] font-display text-2xl font-medium">
+          <p role="status" className="max-w-[30ch] font-display text-2xl">
             {state === 'idle'
               ? 'Tap the shuttle before it lands. Space works too.'
               : `The shuttle landed after ${rally} ${rally === 1 ? 'hit' : 'hits'}.`}

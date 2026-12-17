@@ -1,13 +1,13 @@
 import {
   BadgeCheck,
   Briefcase,
-  CircuitBoard,
+  Store,
   GraduationCap,
+  Flower2,
   House,
-  Plug,
+  Mail,
   Trophy,
   UserRound,
-  Wrench,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -22,11 +22,11 @@ export interface SectionMeta {
 export const sections: SectionMeta[] = [
   { id: 'home', label: 'Home', icon: House, keywords: 'hero top start' },
   { id: 'about', label: 'About', icon: UserRound, keywords: 'bio summary who' },
-  { id: 'skills', label: 'Skills', icon: Wrench, keywords: 'tools python sql figma languages' },
-  { id: 'projects', label: 'Projects', icon: CircuitBoard, keywords: 'work smart energy campus pawsitive' },
+  { id: 'skills', label: 'Skills', icon: Flower2, keywords: 'tools python sql figma languages' },
+  { id: 'projects', label: 'Projects', icon: Store, keywords: 'work github street models' },
   { id: 'experience', label: 'Experience', icon: Briefcase, keywords: 'jobs planigo alcatel intern' },
   { id: 'certifications', label: 'Certifications', icon: BadgeCheck, keywords: 'courses aws udemy coursera' },
   { id: 'achievements', label: 'Achievements', icon: Trophy, keywords: 'awards leadership badminton' },
   { id: 'education', label: 'Education', icon: GraduationCap, keywords: 'christ university school cgpa' },
-  { id: 'contact', label: 'Contact', icon: Plug, keywords: 'email hire message linkedin github' },
+  { id: 'contact', label: 'Contact', icon: Mail, keywords: 'email hire message linkedin github' },
 ]

@@ -13,7 +13,7 @@ const control =
   'relative grid size-11 place-items-center rounded-full text-muted transition duration-300 ease-surge ' +
   'hover:-translate-y-1 hover:text-fg active:translate-y-0 active:scale-90'
 
-/** Current that runs round the dock's edge as the page scrolls. */
+/** A ribbon that runs round the dock's edge as the page scrolls. */
 function ProgressEdge() {
   const ref = useRef<SVGRectElement>(null)
   useEffect(() => {
@@ -33,7 +33,7 @@ function ProgressEdge() {
   }, [])
   return (
     <svg aria-hidden className="pointer-events-none absolute -inset-px size-[calc(100%+2px)] overflow-visible">
-      <rect ref={ref} width="100%" height="100%" rx="29" fill="none" stroke="var(--cyan)" strokeWidth="2" pathLength={1} />
+      <rect ref={ref} width="100%" height="100%" rx="29" fill="none" stroke="var(--rose)" strokeWidth="2" pathLength={1} />
     </svg>
   )
 }
@@ -95,7 +95,7 @@ export function Dock({ onOpen }: { onOpen: (overlay: Overlay) => void }) {
                       <motion.span
                         layoutId="dock-active"
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                        className="absolute inset-1 rounded-full bg-cyan"
+                        className="absolute inset-1 rounded-full bg-rose"
                       />
                     )}
                     <Icon size={19} aria-hidden className="relative" />
@@ -110,7 +110,7 @@ export function Dock({ onOpen }: { onOpen: (overlay: Overlay) => void }) {
           <Search size={19} aria-hidden />
         </Control>
         <Control
-          label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          label={theme === 'dark' ? 'Switch to day' : 'Switch to evening'}
           onClick={(e) => toggleTheme(e.currentTarget)}
         >
           {theme === 'dark' ? <Sun size={19} aria-hidden /> : <Moon size={19} aria-hidden />}

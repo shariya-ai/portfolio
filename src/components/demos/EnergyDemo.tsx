@@ -46,11 +46,11 @@ export default function EnergyDemo() {
         datasets: [
           {
             data: Array.from({ length: POINTS }, () => jitter(load(onRef.current))),
-            borderColor: token('--cyan'),
+            borderColor: token('--rose'),
             borderWidth: 2,
             pointRadius: 0,
             pointHoverRadius: 5,
-            pointHoverBackgroundColor: token('--cyan'),
+            pointHoverBackgroundColor: token('--rose'),
             pointHoverBorderColor: token('--panel-solid'),
             pointHoverBorderWidth: 2,
             tension: 0.35,
@@ -58,8 +58,8 @@ export default function EnergyDemo() {
             backgroundColor: ({ chart: { ctx, chartArea } }) => {
               if (!chartArea) return 'transparent'
               const g = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom)
-              g.addColorStop(0, `${token('--cyan')}44`)
-              g.addColorStop(1, `${token('--cyan')}00`)
+              g.addColorStop(0, `${token('--rose')}44`)
+              g.addColorStop(1, `${token('--rose')}00`)
               return g
             },
           },
@@ -70,14 +70,14 @@ export default function EnergyDemo() {
         responsive: true,
         maintainAspectRatio: false,
         interaction: { mode: 'index', intersect: false },
-        font: { family: 'Inter Variable' },
+        font: { family: 'Figtree Variable' },
         plugins: {
           tooltip: {
             displayColors: false,
             backgroundColor: token('--panel-solid'),
             titleColor: token('--muted'),
             bodyColor: token('--text'),
-            borderColor: token('--cyan'),
+            borderColor: token('--rose'),
             borderWidth: 1,
             callbacks: { label: ({ parsed }) => `${parsed.y} W` },
           },

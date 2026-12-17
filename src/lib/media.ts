@@ -38,8 +38,10 @@ system.addEventListener('change', () => {
 
 export const prefersReduced = () => root.dataset.motion === 'reduced'
 
-export function toggleMotion() {
-  const next = prefersReduced() ? 'full' : 'reduced'
+export const hasChosenMotion = () => !!savedChoice()
+
+export function setMotionChoice(full: boolean) {
+  const next = full ? 'full' : 'reduced'
   try {
     localStorage.setItem('motion', next)
   } catch {
@@ -48,15 +50,10 @@ export function toggleMotion() {
   setMotion(next)
 }
 
+export const toggleMotion = () => setMotionChoice(prefersReduced())
+
 export const useReducedMotion = () =>
   useSyncExternalStore((l) => {
     listeners.add(l)
     return () => listeners.delete(l)
   }, prefersReduced)
-
-/** Room, pointer and consent for the full effects: pinned scenes, WebGL, 3D tilt. */
-export function useRich(): boolean {
-  const roomy = useMedia(`${FINE_POINTER} and (min-width: 1024px) and (min-height: 600px)`)
-  const reduced = useReducedMotion()
-  return roomy && !reduced
-}

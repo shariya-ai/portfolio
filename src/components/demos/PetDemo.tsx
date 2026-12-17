@@ -86,7 +86,7 @@ export default function PetDemo() {
           className="clay-well mt-5 h-6 overflow-hidden rounded-full p-1"
         >
           <motion.div
-            className="h-full origin-left rounded-full bg-lime"
+            className="h-full origin-left rounded-full bg-sage"
             initial={false}
             animate={{ scaleX: mood }}
             transition={{ type: 'spring', stiffness: 200, damping: 18 }}
@@ -108,7 +108,7 @@ export default function PetDemo() {
                 onClick={() => toggle(name)}
                 className={`flex min-h-14 w-full items-center gap-4 rounded-3xl px-5 text-left font-medium ${ticked ? 'clay-well text-muted' : 'clay-panel'}`}
               >
-                <motion.span animate={{ rotate: ticked ? 360 : 0, scale: ticked ? 1.15 : 1 }} className="text-lime">
+                <motion.span animate={{ rotate: ticked ? 360 : 0, scale: ticked ? 1.15 : 1 }} className="text-sage">
                   <Icon size={21} aria-hidden />
                 </motion.span>
                 <span className={ticked ? 'line-through' : ''}>{name}</span>

@@ -10,7 +10,7 @@ const current = (): Theme => (root.dataset.theme === 'light' ? 'light' : 'dark')
 
 function apply(theme: Theme) {
   root.dataset.theme = theme
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#07080F' : '#EEF2FF')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#2B2350' : '#FBE3E4')
   try {
     localStorage.setItem('theme', theme)
   } catch {
